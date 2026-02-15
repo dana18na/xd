@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi pequeño travieso</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(to right, #f8cdda, #fbd3e9);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.contenedor{
+    width:100%;
+    max-width:700px;
+    height:90vh;
+    background:white;
+    border-radius:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.muñecos{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+h1{
+    color:#ff4f87;
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.sub{
+    color:#777;
+    margin-bottom:25px;
+}
+
+.pregunta{
+    font-size:20px;
+    color:#ff4f87;
+    margin-bottom:30px;
+}
+
+.botones{
+    position:relative;
+    width:300px;
+    height:80px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    margin:5px;
+}
+
+#si, #volver{
+    background:#ff4f87;
+    color:white;
+}
+
+#si:hover, #volver:hover{
+    background:#e84374;
+    transform:scale(1.1);
+}
+
+#no{
+    background:#bbb;
+    color:white;
+    position:absolute;
+    left:160px;
+}
+
+.oculto{
+    display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA PRINCIPAL -->
+<div class="contenedor" id="pantalla1">
+
+    <div class="muñecos">🤍</div>
+
+    <h1>Te quiero mucho<br>mi pequeño travieso</h1>
+
+    <div class="sub">Feliz San Valentín ✨ 
+        <p>sabes que siempre estare para ti, no olvides que te quiero mucho siempre. 
+        y a pesar de todo siempre seremos amigos 
+        </p>
+    </div>
+
+    <div class="pregunta">
+        ¿Verdad que siempre seremos mejores amigos?
+    </div>
+
+    <div class="botones">
+        <button id="si">Sii </button>
+        <button id="no">No </button>
+    </div>
+
+</div>
+
+<!-- SEGUNDA PANTALLA -->
+<div class="contenedor oculto" id="pantalla2">
+
+    <div class="muñecos">🫂</div>
+
+    <h1>Sabía que dirias que sii jaja</h1>
+
+    <button id="volver">Volver </button>
+
+</div>
+
+<script>
+
+const botonNo = document.getElementById("no");
+const botonSi = document.getElementById("si");
+const botonVolver = document.getElementById("volver");
+
+const pantalla1 = document.getElementById("pantalla1");
+const pantalla2 = document.getElementById("pantalla2");
+
+// Botón NO se mueve
+botonNo.addEventListener("mouseover", function(){
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 150 - 75;
+    botonNo.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// Cambiar a segunda pantalla
+botonSi.addEventListener("click", function(){
+    pantalla1.classList.add("oculto");
+    pantalla2.classList.remove("oculto");
+});
+
+// Volver a principal
+botonVolver.addEventListener("click", function(){
+    pantalla2.classList.add("oculto");
+    pantalla1.classList.remove("oculto");
+    botonNo.style.transform = "translate(0,0)";
+});
+
+</script>
+
+</body>
+</html>
